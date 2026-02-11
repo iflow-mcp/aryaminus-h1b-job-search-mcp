@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_aryaminus-h1b-job-search-mcp"
+version = "1.0.0"
+description = "An MCP server that automates H-1B job searching using real U.S. Department of Labor LCA disclosure data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "aryaminus"}
+]
+keywords = ["mcp", "model-context-protocol", "h1b", "job-search", "lca", "labor"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "fastmcp>=2.12.0",
+    "uvicorn>=0.35.0",
+    "pandas>=2.0.0",
+    "requests>=2.31.0",
+    "openpyxl>=3.1.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/aryaminus-h1b-job-search-mcp"
+Repository = "https://github.com/iflow-mcp/aryaminus-h1b-job-search-mcp"
+Issues = "https://github.com/iflow-mcp/aryaminus-h1b-job-search-mcp/issues"
+
+[project.scripts]
+h1b-job-search-mcp = "src.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"src" = ["*.py"]

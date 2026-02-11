@@ -857,22 +857,39 @@ def get_available_data() -> Dict:
         "note": "LCA data is typically available with a 1-quarter delay"
     }
 
+def main():
+    """Main entry point for the MCP server"""
+    transport = os.environ.get("MCP_TRANSPORT", "stdio")
+    
+    if transport == "stdio":
+        print("Starting H1B Job Search MCP Server with stdio transport")
+        print("Available tools:")
+        print("- load_h1b_data: Download and load LCA data")
+        print("- search_h1b_jobs: Search for H-1B sponsoring companies")
+        print("- get_company_stats: Get company sponsorship statistics")
+        print("- get_top_sponsors: List top H-1B sponsors")
+        print("- export_results: Export search results to CSV")
+        print("- get_available_data: Check available data periods")
+        mcp.run()
+    else:
+        port = int(os.environ.get("PORT", 8000))
+        host = "0.0.0.0"
+        
+        print(f"Starting H1B Job Search MCP Server on {host}:{port}")
+        print("Available tools:")
+        print("- load_h1b_data: Download and load LCA data")
+        print("- search_h1b_jobs: Search for H-1B sponsoring companies")
+        print("- get_company_stats: Get company sponsorship statistics")
+        print("- get_top_sponsors: List top H-1B sponsors")
+        print("- export_results: Export search results to CSV")
+        print("- get_available_data: Check available data periods")
+        
+        mcp.run(
+            transport="http",
+            host=host,
+            port=port,
+            stateless_http=True
+        )
+
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8000))
-    host = "0.0.0.0"
-    
-    print(f"Starting H1B Job Search MCP Server on {host}:{port}")
-    print("Available tools:")
-    print("- load_h1b_data: Download and load LCA data")
-    print("- search_h1b_jobs: Search for H-1B sponsoring companies")
-    print("- get_company_stats: Get company sponsorship statistics")
-    print("- get_top_sponsors: List top H-1B sponsors")
-    print("- export_results: Export search results to CSV")
-    print("- get_available_data: Check available data periods")
-    
-    mcp.run(
-        transport="http",
-        host=host,
-        port=port,
-        stateless_http=True
-    )
+    main()
